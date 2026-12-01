@@ -1,6 +1,6 @@
 # Lab kit
 
-> Status: **skeleton** (BACKLOG T-05).
+> Status: **in development** — `journal/` ready (Lesson 01); the other folders are filled in later lessons.
 
 Students copy this folder in Lesson 01 and add to it every week.
 

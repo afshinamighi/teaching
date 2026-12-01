@@ -1,6 +1,6 @@
 # Lesson 08 — Machine vs. Analyst: The Final Verdict
 
-> Status: **skeleton** — content not written yet (see `BACKLOG.md`, task T-L08).
+> Status: **skeleton** — content follows.
 
 ## Files
 | Path | Purpose |

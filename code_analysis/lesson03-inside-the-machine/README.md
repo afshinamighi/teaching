@@ -1,6 +1,6 @@
 # Lesson 03 — Inside the Machine: How LLMs Read Code
 
-> Status: **skeleton** — content not written yet (see `BACKLOG.md`, task T-L03).
+> Status: **skeleton** — content follows.
 
 ## Files
 | Path | Purpose |

@@ -1,6 +1,6 @@
 # Lesson 04 — At the Controls: Running LLMs Locally and Reproducibly
 
-> Status: **skeleton** — content not written yet (see `BACKLOG.md`, task T-L04).
+> Status: **skeleton** — content follows.
 
 ## Files
 | Path | Purpose |

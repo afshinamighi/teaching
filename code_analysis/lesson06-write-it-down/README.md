@@ -1,6 +1,6 @@
 # Lesson 06 — Write It Down: Property Cards and Prompt Templates
 
-> Status: **skeleton** — content not written yet (see `BACKLOG.md`, task T-L06).
+> Status: **skeleton** — content follows.
 
 ## Files
 | Path | Purpose |

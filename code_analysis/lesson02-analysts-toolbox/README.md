@@ -1,6 +1,6 @@
 # Lesson 02 — The Analyst's Toolbox: Reviews, Tests, Tools and Proofs
 
-> Status: **skeleton** — content not written yet (see `BACKLOG.md`, task T-L02).
+> Status: **skeleton** — content follows.
 
 ## Files
 | Path | Purpose |

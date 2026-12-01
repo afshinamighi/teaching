@@ -48,8 +48,12 @@ def overall_agreement(rows: list[dict]) -> float | None:
     return sum(values) / len(values) if values else None
 
 
-def fleiss_kappa(rows: list[dict]) -> float | None:
-    """Fleiss' kappa over snippets rated by the same number of analysts (the maximum)."""
+def fleiss_parts(rows: list[dict]) -> dict | None:
+    """Fleiss' kappa step by step: observed agreement, chance agreement, kappa.
+
+    Uses only snippets rated by the same (maximum) number of analysts.
+    Returns {"n_analysts", "n_snippets", "observed", "chance", "kappa", "shares"}.
+    """
     table = by_snippet(rows)
     if not table:
         return None
@@ -59,13 +63,19 @@ def fleiss_kappa(rows: list[dict]) -> float | None:
         return None
     counts = [Counter(item) for item in items]
     N = len(items)
-    p_j = {c: sum(cnt[c] for cnt in counts) / (N * n) for c in CATEGORIES}
+    shares = {c: sum(cnt[c] for cnt in counts) / (N * n) for c in CATEGORIES}
     P_i = [(sum(v * v for v in cnt.values()) - n) / (n * (n - 1)) for cnt in counts]
-    P_bar = sum(P_i) / N
-    P_e = sum(p * p for p in p_j.values())
-    if P_e == 1:
-        return 1.0
-    return (P_bar - P_e) / (1 - P_e)
+    observed = sum(P_i) / N               # = mean pairwise agreement
+    chance = sum(p * p for p in shares.values())
+    kappa = 1.0 if chance == 1 else (observed - chance) / (1 - chance)
+    return {"n_analysts": n, "n_snippets": N, "observed": observed,
+            "chance": chance, "kappa": kappa, "shares": shares}
+
+
+def fleiss_kappa(rows: list[dict]) -> float | None:
+    """Fleiss' kappa (Fleiss, 1971); see fleiss_parts for the steps."""
+    parts = fleiss_parts(rows)
+    return None if parts is None else parts["kappa"]
 
 
 def format_table(report: list[dict]) -> str:

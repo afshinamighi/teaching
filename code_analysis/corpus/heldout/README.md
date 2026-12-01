@@ -1,3 +1,3 @@
 # Held-out set
 
-Empty until Lesson 08. The files are kept in `instructor/heldout/` (not published) and copied here at release.
+Empty until Lesson 08, when the held-out snippets are released.

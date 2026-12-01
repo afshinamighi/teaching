@@ -1,6 +1,6 @@
 # Setup
 
-> Status: **skeleton** (BACKLOG T-04).
+> Status: **skeleton** — content follows.
 
 Planned content:
 - Install guide: Python, Ollama (Windows / macOS / Linux), pinned qwen3 model

@@ -49,9 +49,9 @@ After this lesson you can:
 |---|---|---|
 | Introduction | 15 min | This page, set up the lab kit (Practice 0) |
 | Practice 1 | 40 min | Judge all 24 snippets on your own |
-| Theory 1–2 | 20 min | What is code analysis? Verdicts and errors |
+| Theory 1–2 | 25 min | What is code analysis? Verdicts and errors |
 | Practice 2 | 45 min | Compare verdicts in your group |
-| Theory 3–4 | 20 min | Why do analysts disagree? Measuring agreement |
+| Theory 3–4 | 25 min | Why do analysts disagree? Measuring agreement |
 | Practice 3 | 30 min | Same code, two stories |
 | Exercises | 40 min | E1.1 – E1.4 |
 
@@ -91,18 +91,65 @@ def average(values):
 - Keep this example in mind — it returns in Theory 3.
 
 ### T2 · Verdicts can be wrong in two directions
-Suppose we somehow knew the truth: the code *really* has a problem or not.
+For a moment, imagine we **know the truth**: for every snippet we know whether it *really* has a problem.
+Then we can compare each verdict with the truth. There are exactly four possible outcomes.
 
-| | Code really has a problem | Code really is fine |
+**Two words, two questions**
+
+Each outcome has a two-word name. Read it **from right to left**:
+
+| Word | Question it answers | Values |
 |---|---|---|
-| **Verdict `NOT_OK`** | ✅ true positive (TP) | ❌ **false positive** (FP) — a false alarm |
-| **Verdict `OK`** | ❌ **false negative** (FN) — a missed problem | ✅ true negative (TN) |
+| 2nd word: *positive* / *negative* | **What did the analyst say?** | **positive** = "I found a problem" (`NOT_OK`) · **negative** = "no problem" (`OK`) |
+| 1st word: *true* / *false* | **Was that right?** | **true** = the verdict matches the truth · **false** = it does not |
 
+> ⚠️ "Positive" does **not** mean "good". It means *a problem was reported* — like a medical test: a *positive* test means the illness was found.
+
+**The four outcomes**
+
+| Name | Analyst said | Truth | In plain words |
+|---|---|---|---|
+| **True positive (TP)** | `NOT_OK` | there is a problem | Correct alarm — the problem was found |
+| **False positive (FP)** | `NOT_OK` | there is **no** problem | **False alarm** — a problem was reported that isn't there |
+| **False negative (FN)** | `OK` | there **is** a problem | **Missed problem** — it slipped through |
+| **True negative (TN)** | `OK` | there is no problem | Correctly quiet — nothing to report, nothing reported |
+
+**Everyday analogy — a smoke alarm**
+- TP: it rings, and there is a fire.
+- FP: it rings because you made toast.
+- FN: it stays silent while there is a fire.
+- TN: it stays silent, and there is no fire.
+
+**The same four as a 2×2 table**
+
+| | Truth: problem | Truth: no problem |
+|---|---|---|
+| **Said `NOT_OK`** | TP | FP |
+| **Said `OK`** | FN | TN |
+
+This table is called a **confusion matrix**. You will fill one with your own data in Lesson 08.
+
+**Why it matters**
 - Both errors cost something:
   - **False positive** → wasted time; people start ignoring warnings ("alarm fatigue").
   - **False negative** → the problem ships: a crash in production, a data leak.
-- Which error is worse **depends on the situation**. A missed crash in a hobby script is not a missed data leak in a hospital.
-- ❓ *Notice the word "really" in the table.* Who decides what is "really" a problem? Keep that question open — we come back to it in Lesson 06.
+- Which error is worse **depends on the situation**. A missed crash in a hobby script is not the same as a missed data leak in a hospital.
+- `UNSURE` does not fit in this table — it is neither a positive nor a negative. How to count it is a choice we make later.
+
+**Check yourself** (answers below)
+1. A spam filter moves a real email from your manager to the spam folder. Which outcome?
+2. A code reviewer says `OK` to a function that crashes on an empty list, and the list *is* sometimes empty. Which outcome?
+3. A tool warns about a password in the code, but it is a placeholder in a documentation example that never runs. Which outcome?
+
+<details><summary>Answers</summary>
+
+1. **False positive** — the filter said "problem" (spam), and it was wrong.
+2. **False negative** — the reviewer said "no problem", and it was wrong.
+3. **False positive** — if we agree that a never-executed placeholder is not a problem. Notice the *if*: someone else might decide otherwise.
+
+</details>
+
+- ❓ *Notice the word "really" at the top.* Who decides what is "really" a problem? Keep that question open — we come back to it in Lesson 06.
 
 ### T3 · Why do analysts disagree? *(read after Practice 2)*
 In Practice 1–2 you probably found snippets where your group split. Typical causes:
@@ -127,6 +174,8 @@ Back to the `average` example from T1:
 > **Key idea of this lesson:** a verdict is never about the code alone. It always rests on things the analyst takes for granted — **assumptions**. When assumptions are hidden, analysts disagree without knowing why.
 
 ### T4 · Measuring agreement
+
+#### Pairwise agreement
 To talk about disagreement with numbers, we use **pairwise agreement**:
 
 1. For one snippet, list every **pair** of analysts.
@@ -143,9 +192,70 @@ To talk about disagreement with numbers, we use **pairwise agreement**:
 
 → agreement = 1 / 3 ≈ **33 %**. Overall agreement = the mean over all snippets.
 
-**Optional: agreement by chance.** Even analysts who flip coins agree sometimes. *Fleiss' kappa* corrects for that:
-- κ = 1 → perfect agreement; κ ≈ 0 → no better than chance; κ < 0 → worse than chance.
-- The notebook computes it for you. You don't need the formula for this course.
+#### Agreement by chance: Fleiss' kappa *(optional)*
+
+**The problem with plain agreement.** Two people can agree *without thinking at all*.
+Imagine three analysts who don't read the code and simply answer `OK` almost every time. They will "agree" very often — not because they judged well, but because they all say the same thing anyway. Plain agreement cannot tell this apart from real, careful agreement.
+
+**What Fleiss' kappa is.** *Fleiss' kappa* (κ, the Greek letter "kappa") is a number that answers:
+
+> *How much better do these analysts agree than they would **by pure chance**?*
+
+It was proposed by the statistician Joseph Fleiss in 1971 and works for any number of analysts.
+
+**How it works — three steps**
+
+| Step | Name | What it is |
+|---|---|---|
+| 1 | **Observed agreement** (P̄) | The mean pairwise agreement — exactly what you computed above |
+| 2 | **Chance agreement** (Pₑ) | How often two analysts would agree if each just picked verdicts at random, *in the same proportions as the group really used them* |
+| 3 | **Kappa** | κ = (P̄ − Pₑ) ÷ (1 − Pₑ) |
+
+- Step 2 in practice: take the share of each verdict over **all** answers, square each share, and add them up.
+  If 90 % of all answers are `OK` and 10 % `NOT_OK`: Pₑ = 0.9² + 0.1² = 0.82 → two random answers match 82 % of the time.
+- Step 3 in words: **of the room above chance (1 − Pₑ), how much did the group actually use (P̄ − Pₑ)?**
+
+**Reading κ**
+
+| κ | Meaning |
+|---|---|
+| 1 | Perfect agreement |
+| around 0 | No better than chance |
+| below 0 | Worse than chance — the group systematically splits |
+
+A widely used rough guide (Landis & Koch, 1977): 0.01–0.20 *slight* · 0.21–0.40 *fair* · 0.41–0.60 *moderate* · 0.61–0.80 *substantial* · 0.81–1.00 *almost perfect*. These are conventions, not laws.
+
+**Worked example — same plain agreement, very different κ**
+
+Three analysts, four snippets.
+
+*Group 1 — almost always says OK*
+
+| Snippet | Verdicts | Pairwise agreement |
+|---|---|---|
+| a | OK, OK, OK | 100 % |
+| b | OK, OK, OK | 100 % |
+| c | OK, OK, NOT_OK | 33 % |
+| d | OK, OK, OK | 100 % |
+
+- Observed P̄ = (1 + 1 + 0.333 + 1) / 4 ≈ **0.833**
+- Shares: `OK` 11 of 12, `NOT_OK` 1 of 12 → Pₑ = (11/12)² + (1/12)² ≈ **0.847**
+- κ = (0.833 − 0.847) / (1 − 0.847) ≈ **−0.09** → *no better than chance*, despite 83 % agreement.
+
+*Group 2 — uses both verdicts*
+
+| Snippet | Verdicts | Pairwise agreement |
+|---|---|---|
+| a | OK, OK, OK | 100 % |
+| b | NOT_OK, NOT_OK, NOT_OK | 100 % |
+| c | OK, OK, NOT_OK | 33 % |
+| d | NOT_OK, NOT_OK, NOT_OK | 100 % |
+
+- Observed P̄ ≈ **0.833** (the same!)
+- Shares: `OK` 5 of 12, `NOT_OK` 7 of 12 → Pₑ = (5/12)² + (7/12)² ≈ **0.514**
+- κ = (0.833 − 0.514) / (1 − 0.514) ≈ **0.66** → *substantial* agreement.
+
+**Take-away.** Plain agreement says "83 %" for both groups. Kappa shows that Group 1's agreement is what you would expect even without looking at the code. The notebook (section 6) prints P̄, Pₑ and κ for your group.
 
 ---
 
@@ -228,9 +338,9 @@ In `labkit/journal/reflections.md`, under *Week 01*, answer briefly:
 
 ## Summary
 - **Code analysis** answers a question about code; the answer is a **verdict**: `OK`, `NOT_OK` or `UNSURE`.
-- A verdict can be wrong in two ways: a **false alarm** (FP) or a **missed problem** (FN). Which one hurts more depends on the situation.
+- Compared with the truth, a verdict is a **true positive** (correct alarm), **false positive** (false alarm), **false negative** (missed problem) or **true negative** (correctly quiet). Which error hurts more depends on the situation.
 - Analysts disagree mostly because of **hidden assumptions**: about *what* is checked and about *where and how* the code runs.
-- **Agreement** can be measured: pairwise agreement, optionally corrected for chance (Fleiss' kappa).
+- **Agreement** can be measured: pairwise agreement, and — optionally — Fleiss' kappa, which shows how much of it is better than chance.
 - Your journal is now started. Every next lesson adds to it.
 
 **Looking ahead.** Next week you run tools on the same snippets and see what *they* assume. Keep `assumptions.md` — it comes back several times.
@@ -244,4 +354,5 @@ Extra reading — optional, but recommended.
 - **OWASP — Threat Modeling Cheat Sheet.** Short practical guide built around four questions: *What are we working on? What can go wrong? What are we going to do about it? Did we do a good enough job?* Good background for "it depends on the situation". <https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html>
 - **MITRE — CWE Top 25 Most Dangerous Software Weaknesses.** A list of the kinds of problems analysts look for in practice. <https://cwe.mitre.org/top25/>
 - **Møller, A. & Schwartzbach, M. I. — *Static Program Analysis*** (free online book, Aarhus University). Read only the introduction for now; we use more of it in Lesson 07. <https://cs.au.dk/~amoeller/spa/>
+- **Landis, J. R. & Koch, G. G. (1977). The measurement of observer agreement for categorical data.** *Biometrics*, 33(1), 159–174 — source of the rough guide for reading κ *(optional)*.
 - **Fleiss, J. L. (1971). Measuring nominal scale agreement among many raters.** *Psychological Bulletin*, 76(5), 378–382. https://doi.org/10.1037/h0031619 — the origin of Fleiss' kappa *(optional, for the curious)*.

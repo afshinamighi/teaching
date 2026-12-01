@@ -1,6 +1,6 @@
 # Lesson 05 — Say What You Mean: Prompting for Analysis
 
-> Status: **skeleton** — content not written yet (see `BACKLOG.md`, task T-L05).
+> Status: **skeleton** — content follows.
 
 ## Files
 | Path | Purpose |

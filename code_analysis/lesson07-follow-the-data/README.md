@@ -1,6 +1,6 @@
 # Lesson 07 — Follow the Data: Sources, Sinks and Flows
 
-> Status: **skeleton** — content not written yet (see `BACKLOG.md`, task T-L07).
+> Status: **skeleton** — content follows.
 
 ## Files
 | Path | Purpose |
