@@ -1,6 +1,6 @@
 # LLM-based Code Analysis — Part 1
 
-> Status: **skeleton**. Structure agreed on 2026-12-01; content not written yet. Open work and decisions: [`BACKLOG.md`](BACKLOG.md).
+> Status: **in development**. Lesson 01 drafted (2026-12-01); corpus v0.1 drafted; other lessons are skeletons. Open work and decisions: [`BACKLOG.md`](BACKLOG.md).
 
 ## Course in one line
 Students learn to check code against a property, first by hand, then with tools and a local LLM (Ollama + qwen3), and to measure how far each verdict can be trusted.
