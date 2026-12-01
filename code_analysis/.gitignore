@@ -1,0 +1,20 @@
+# Instructor-only material (labels, instructor card, held-out set, solutions) — never publish
+instructor/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Student run outputs (kept local in each student's copy of labkit)
+labkit/runs/*.jsonl
