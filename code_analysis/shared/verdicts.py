@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 COLUMNS = [
-    "snippet_id",  # S01 ... S24 (corpus), H01 ... (held-out, Lesson 08); S00 = example
+    "snippet_id",  # S01 ... S24 (corpus), H01 ... (held-out, Lesson 09); S00 = example
     "week",        # lesson number: 1, 2, ...
     "source",      # human | tool | llm
     "analyst",     # your analyst code (humans), tool name or model tag
@@ -21,7 +21,7 @@ COLUMNS = [
     "verdict",     # OK | NOT_OK | UNSURE
     "confidence",  # 1 (guess) ... 5 (certain); may be empty for tools
     "reason",      # one short sentence
-    "run_id",      # LLM run id (from Lesson 04); empty otherwise
+    "run_id",      # LLM run id (from Lesson 05); empty otherwise
 ]
 SOURCES = {"human", "tool", "llm"}
 VERDICTS = {"OK", "NOT_OK", "UNSURE"}

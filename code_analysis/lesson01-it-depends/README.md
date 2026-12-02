@@ -27,6 +27,6 @@ python lesson01-it-depends/code/make_sheet.py --analyst A091          # P0: crea
 python lesson01-it-depends/code/validate_verdicts.py                  # P1: check your file
 python lesson01-it-depends/code/make_sheet.py --analyst A091 --stories  # P3
 jupyter notebook lesson01-it-depends/lab.ipynb                       # P2, P3
-python shared/week.py answers --week 1                               # Exercises: start answers file
+python shared/week.py start --week 1                               # Exercises: start answers file
 python shared/week.py submit --week 1 --analyst A091                 # Hand in: folder + zip
 ```

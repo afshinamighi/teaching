@@ -23,7 +23,7 @@ Your research diary for the whole course. You add to it every week; nothing is d
 | `verdict` | The answer | `OK`, `NOT_OK`, `UNSURE` |
 | `confidence` | How sure | `1` (guess) … `5` (certain) |
 | `reason` | Why, in one short sentence | free text |
-| `run_id` | Id of an LLM run | used from Lesson 04 |
+| `run_id` | Id of an LLM run | used from Lesson 05 |
 
 ### Lesson 01: what is filled in for you, what you fill in
 | Column | Lesson 01 | Who |

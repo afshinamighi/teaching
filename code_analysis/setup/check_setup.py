@@ -64,7 +64,35 @@ def lesson01(analyst) -> None:
               "First letter of your first name (capital) + last three digits of your student number, e.g. A091.")
 
 
-LESSONS = {1: lesson01}
+def lesson02(analyst) -> None:
+    lesson01(analyst)
+    check((ROOT / "lesson02-under-the-hood" / "code" / "astkit.py").exists(),
+          "Lesson 02 files are there", "Update the course: `git pull` (setup/README.md, 'Every week').")
+
+
+TOOLS_L03 = {"ruff": "0.17.6", "mypy": "2.4.1", "bandit": "1.9.4", "pytest": "9.2.0", "hypothesis": "6.168.5"}
+
+
+def lesson03(analyst) -> None:
+    lesson02(analyst)
+    from importlib import metadata
+    for tool, wanted in TOOLS_L03.items():
+        try:
+            have = metadata.version(tool)
+        except metadata.PackageNotFoundError:
+            have = None
+        check(have == wanted, f"{tool} {wanted} installed" + ("" if have in (None, wanted) else f" (found {have})"),
+              "Run: python -m pip install -r setup/requirements.txt")
+    for tool in ["ruff", "mypy", "bandit"]:
+        try:
+            ok = subprocess.run([sys.executable, "-m", tool, "--version"], capture_output=True,
+                                text=True, timeout=60).returncode == 0
+        except (OSError, subprocess.TimeoutExpired):
+            ok = False
+        check(ok, f"`python -m {tool}` runs", "Run: python -m pip install -r setup/requirements.txt")
+
+
+LESSONS = {1: lesson01, 2: lesson02, 3: lesson03}
 
 
 def main() -> None:

@@ -1,3 +1,3 @@
 # Held-out set
 
-Empty until Lesson 08, when the held-out snippets are released.
+Empty until Lesson 09, when the held-out snippets are released.

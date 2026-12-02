@@ -25,13 +25,14 @@
 | # | Lesson | In one line |
 |---|---|---|
 | 01 | It Depends | What does "OK" even mean? |
-| 02 | The Analyst's Toolbox | Reviews, tests, tools and proofs — what each one checks |
-| 03 | Inside the Machine | How an LLM reads code |
-| 04 | At the Controls | Run an LLM locally, repeatably, and log everything |
-| 05 | Say What You Mean | Prompting an LLM for code analysis |
-| 06 | Write It Down | Making your checks explicit and reusable |
-| 07 | Follow the Data | Tracing where data goes in a program |
-| 08 | Machine vs. Analyst | The final comparison: you, the tools and the LLM |
+| 02 | Under the Hood | How code gets analysed — by people and by tools |
+| 03 | The Analyst's Toolbox | Linters, scanners and tests on the same code |
+| 04 | Inside the Machine | How an LLM reads code |
+| 05 | At the Controls | Run an LLM locally, repeatably, and log everything |
+| 06 | Say What You Mean | Prompting an LLM for code analysis |
+| 07 | Write It Down | Making your checks explicit and reusable |
+| 08 | Follow the Data | Tracing where data goes in a program |
+| 09 | Machine vs. Analyst | The final comparison: you, the tools and the LLM |
 
 ### How this course works
 - There is **one set of code snippets** (the *corpus*, `S01`–`S24`) that you analyse **every week**.
@@ -138,7 +139,7 @@ Each outcome has a two-word name. Read it **from right to left**:
 | **Said `NOT_OK`** | TP | FP |
 | **Said `OK`** | FN | TN |
 
-This table is called a **confusion matrix**. You will fill one with your own data in Lesson 08.
+This table is called a **confusion matrix**. You will fill one with your own data in Lesson 09.
 
 **Why it matters**
 - Both errors cost something:
@@ -160,7 +161,7 @@ This table is called a **confusion matrix**. You will fill one with your own dat
 
 </details>
 
-- ❓ *Notice the word "really" at the top.* Who decides what is "really" a problem? Keep that question open — we come back to it in Lesson 06.
+- ❓ *Notice the word "really" at the top.* Who decides what is "really" a problem? Keep that question open — we come back to it in Lesson 07.
 
 **Time to Practice (Perform P2)** — then come back here for T3.
 
@@ -256,7 +257,7 @@ Shortcut: with *n* people there are *n × (n − 1) ÷ 2* pairs. Here: 4 × 3 ÷
    | Columns | In Lesson 01 |
    |---|---|
    | `snippet_id`, `week`, `source`, `analyst`, `method`, `context` | **prefilled** by the script — don't change them |
-   | `run_id` | stays **empty** (used from Lesson 04) |
+   | `run_id` | stays **empty** (used from Lesson 05) |
    | `verdict`, `confidence`, `reason` | **you fill these in** (P1) |
 
 6. The first row belongs to **X000**, the course's example analyst, on the example snippet [`S00`](../corpus/examples/S00.py). It shows what a complete row looks like. Leave it in your file; the scripts skip it. All columns are explained in [`labkit/journal/README.md`](../labkit/journal/README.md).
@@ -335,7 +336,7 @@ Shortcut: with *n* people there are *n × (n − 1) ÷ 2* pairs. Here: 4 × 3 ÷
 
 Create your answers file first:
 ```bash
-python shared/week.py answers --week 1
+python shared/week.py start --week 1
 ```
 
 ### E1.1 · Group the assumptions *(T3, P2)*
@@ -412,7 +413,7 @@ Every week you hand in **one folder**, named:
 - **Agreement** can be measured with pairwise agreement: how often two people from the group gave the same verdict.
 - Your journal is now started. Every next lesson adds to it.
 
-**Looking ahead.** Next week you run tools on the same snippets and see what *they* assume. Keep `assumptions.md` — it comes back several times.
+**Looking ahead.** Next week you look at code the way an analyser does, and review some snippets again with a checklist. Keep `assumptions.md` — it comes back several times.
 
 ---
 
@@ -422,6 +423,6 @@ Extra reading — optional, but recommended.
 - **Google Engineering Practices — Code Review.** How a large company organises human code review and what reviewers look at (design, functionality, complexity, tests, naming, …). <https://google.github.io/eng-practices/review/>
 - **OWASP — Threat Modeling Cheat Sheet.** Short practical guide built around four questions: *What are we working on? What can go wrong? What are we going to do about it? Did we do a good enough job?* Good background for "it depends on the situation". <https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html>
 - **MITRE — CWE Top 25 Most Dangerous Software Weaknesses.** A list of the kinds of problems analysts look for in practice. <https://cwe.mitre.org/top25/>
-- **Møller, A. & Schwartzbach, M. I. — *Static Program Analysis*** (free online book, Aarhus University). Read only the introduction for now; we use more of it in Lesson 07. <https://cs.au.dk/~amoeller/spa/>
+- **Møller, A. & Schwartzbach, M. I. — *Static Program Analysis*** (free online book, Aarhus University). Read only the introduction for now; we use more of it in Lessons 02 and 08. <https://cs.au.dk/~amoeller/spa/>
 
 **Optional reading** for this lesson is listed in [opt_lesson.md](opt_lesson.md).

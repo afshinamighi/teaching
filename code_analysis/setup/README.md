@@ -6,9 +6,10 @@
 | Lesson | Setup | Status |
 |---|---|---|
 | 01 | [Course folder, git, Python, lab kit](#lesson-01-setup) | ready |
-| 02 | [Analysis tools](#lesson-02-setup) | follows |
-| 03 | Local LLM runtime + model | follows |
-| 04 – 08 | Small additions per lesson | follows |
+| 02 | [Update the course](#lesson-02-setup) | ready |
+| 03 | [Analysis tools](#lesson-03-setup) | ready |
+| 04 | [Local LLM runtime + model](#lesson-04-setup) — ⚠️ large download | follows |
+| 05 – 09 | Small additions per lesson | follows |
 
 **Every week, before the lesson:** [update the course](#every-week-update-the-course).
 
@@ -164,7 +165,43 @@ A `[FAIL]` line shows what to do (`→ …`). Fix it and run the check again.
 
 ## Lesson 02 setup
 
-> Follows. It will be ready before Lesson 01 ends — check this page again after Lesson 01.
+**Goal:** the course is up to date. Nothing new to install.
+**Time:** 5–15 min.
+
+1. Update the course as described in [Every week: update the course](#every-week-update-the-course).
+2. Run the check from the course folder (use your own analyst code):
+   ```bash
+   python setup/check_setup.py --lesson 2 --analyst A091
+   ```
+   All required lines must show `[OK  ]`.
+
+---
+
+## Lesson 03 setup
+
+**Goal:** the analysis tools used in Lesson 03 are installed, in the same versions for everyone.
+**Time:** 10–15 min (a small download).
+
+| Tool | What it does (Lesson 03 explains more) |
+|---|---|
+| `ruff` | Linter: checks style and common mistakes |
+| `mypy` | Type checker: checks that types fit together |
+| `bandit` | Security scanner: looks for risky patterns |
+| `pytest` | Runs tests |
+| `hypothesis` | Generates test inputs automatically (property-based testing) |
+
+1. Update the course as described in [Every week: update the course](#every-week-update-the-course). The `pip install` step installs the tools.
+2. Run the check (use your own analyst code):
+   ```bash
+   python setup/check_setup.py --lesson 3 --analyst A091
+   ```
+   Every tool line must show `[OK  ]`. If a version is wrong, run `python -m pip install -r setup/requirements.txt` again.
+
+---
+
+## Lesson 04 setup
+
+> Follows. It includes a **large download** (a language model of a few GB): plan time and a good internet connection. Check this page again after Lesson 02.
 
 ---
 

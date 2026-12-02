@@ -1,12 +1,18 @@
-"""Weekly helpers: start your exercise answers, build your submission.
+"""Weekly helpers: start the week's files, build your submission.
 
 Usage (from the course folder):
-    python shared/week.py answers --week 1
-    python shared/week.py submit  --week 1 --analyst A091
+    python shared/week.py start  --week 2
+    python shared/week.py submit --week 2 --analyst A091
 
-answers : copies the answers template of that lesson to my-labkit/answers/answers_weekNN.md
-submit  : collects your files into my-labkit/submissions/submission_<code>_<NN>/
-          and makes a .zip of that folder, ready to hand in
+start  : copies this week's templates into my-labkit (never overwrites):
+           lessonNN-*/exercises/answers_weekNN.md      -> my-labkit/answers/
+           lessonNN-*/exercises/templates/answers/*    -> my-labkit/answers/
+           lessonNN-*/exercises/templates/journal/*    -> my-labkit/journal/
+submit : collects your files into my-labkit/submissions/submission_<code>_<NN>/
+           journal: verdicts.csv, assumptions.md, reflections.md
+           answers: every file in my-labkit/answers/ whose name contains _weekNN
+         and makes a .zip of that folder, ready to hand in.
+("answers" is an older name for "start".)
 """
 import argparse
 import shutil
@@ -27,17 +33,28 @@ def lesson_dir(week: int) -> Path:
     return hits[0]
 
 
-def cmd_answers(week: int) -> None:
-    template = lesson_dir(week) / "exercises" / f"answers_week{week:02d}.md"
-    if not template.exists():
-        sys.exit(f"No answers template for week {week:02d} ({template}).")
-    target = labkit_dir(ROOT) / "answers" / template.name
-    target.parent.mkdir(parents=True, exist_ok=True)
-    if target.exists():
-        print(f"Already there, not overwritten: {target}")
-        return
-    shutil.copy(template, target)
-    print(f"Created {target} — write your answers there.")
+def cmd_start(week: int) -> None:
+    ex = lesson_dir(week) / "exercises"
+    lab = labkit_dir(ROOT)
+    if not lab.is_dir():
+        sys.exit(f"{lab} does not exist. See setup/README.md, Lesson 01 setup, step 6.")
+    plan = []
+    main = ex / f"answers_week{week:02d}.md"
+    if main.exists():
+        plan.append((main, lab / "answers" / main.name))
+    for kind in ["answers", "journal"]:
+        folder = ex / "templates" / kind
+        if folder.is_dir():
+            plan += [(f, lab / kind / f.name) for f in sorted(folder.iterdir()) if f.is_file()]
+    if not plan:
+        sys.exit(f"No templates found for week {week:02d}.")
+    for src, dst in plan:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if dst.exists():
+            print(f"already there, not overwritten: {dst}")
+        else:
+            shutil.copy(src, dst)
+            print(f"created: {dst}")
 
 
 def cmd_submit(week: int, analyst: str) -> None:
@@ -51,10 +68,14 @@ def cmd_submit(week: int, analyst: str) -> None:
         for prob in problems[:15]:
             print("  -", prob)
         sys.exit(1)
-    answers = lab / "answers" / f"answers_week{week:02d}.md"
-    missing = [str(f) for f in [answers] + [lab / "journal" / n for n in JOURNAL_FILES] if not f.exists()]
+    tag = f"_week{week:02d}"
+    answers = sorted(f for f in (lab / "answers").glob(f"*{tag}*") if f.is_file())
+    missing = [str(lab / "journal" / n) for n in JOURNAL_FILES if not (lab / "journal" / n).exists()]
+    if not any(f.name == f"answers{tag}.md" for f in answers):
+        missing.append(str(lab / "answers" / f"answers{tag}.md"))
     if missing:
-        sys.exit("Missing file(s):\n  " + "\n  ".join(missing))
+        sys.exit("Missing file(s):\n  " + "\n  ".join(missing) +
+                 f"\n(Did you run: python shared/week.py start --week {week}?)")
 
     name = f"submission_{analyst}_{week:02d}"
     folder = lab / "submissions" / name
@@ -63,7 +84,8 @@ def cmd_submit(week: int, analyst: str) -> None:
     folder.mkdir(parents=True)
     for n in JOURNAL_FILES:
         shutil.copy(lab / "journal" / n, folder / n)
-    shutil.copy(answers, folder / answers.name)
+    for f in answers:
+        shutil.copy(f, folder / f.name)
     zip_path = shutil.make_archive(str(folder), "zip", root_dir=folder.parent, base_dir=name)
     print(f"Submission folder: {folder}")
     print(f"Ready to hand in:  {zip_path}")
@@ -74,14 +96,15 @@ def cmd_submit(week: int, analyst: str) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="cmd", required=True)
-    a = sub.add_parser("answers", help="start your answers file for a week")
-    a.add_argument("--week", type=int, required=True)
+    for name in ["start", "answers"]:
+        a = sub.add_parser(name, help="copy this week's templates into my-labkit")
+        a.add_argument("--week", type=int, required=True)
     s = sub.add_parser("submit", help="build your submission folder + zip")
     s.add_argument("--week", type=int, required=True)
     s.add_argument("--analyst", required=True)
     args = p.parse_args()
-    if args.cmd == "answers":
-        cmd_answers(args.week)
+    if args.cmd in ("start", "answers"):
+        cmd_start(args.week)
     else:
         cmd_submit(args.week, args.analyst)
 

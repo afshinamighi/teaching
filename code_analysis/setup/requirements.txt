@@ -2,3 +2,9 @@
 #     python -m pip install -r setup/requirements.txt
 # Lesson 01
 notebook
+# Lesson 03 — analysis tools (versions fixed so everyone sees the same findings)
+ruff==0.17.6
+mypy==2.4.1
+bandit==1.9.4
+pytest==9.2.0
+hypothesis==6.168.5
