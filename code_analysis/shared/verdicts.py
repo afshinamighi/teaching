@@ -84,10 +84,10 @@ def validate(rows: list[dict], require_complete: bool = True) -> list[str]:
             problems.append(f"{where}: week must be a number")
         if require_complete and r["verdict"] not in VERDICTS:
             problems.append(f"{where}: verdict must be one of {sorted(VERDICTS)}")
-        if r["source"] == "human":
-            if not ANALYST_CODE.fullmatch(r["analyst"]):
-                problems.append(f"{where}: analyst code '{r['analyst']}' must look like A091 "
-                                "(first letter of first name + last three digits of student number)")
+        if r["source"] == "human" and not ANALYST_CODE.fullmatch(r["analyst"]):
+            problems.append(f"{where}: analyst code '{r['analyst']}' must look like A091 "
+                            "(first letter of first name + last three digits of student number)")
+        if r["source"] in ("human", "tool"):   # tool rows: your translation of the tool's output
             if require_complete and r["confidence"] not in {"1", "2", "3", "4", "5"}:
                 problems.append(f"{where}: confidence must be 1-5")
             if require_complete and not r["reason"]:

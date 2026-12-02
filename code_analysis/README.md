@@ -1,6 +1,6 @@
 # LLM-based Code Analysis — Part 1
 
-> Status: **in development** — Lessons 01–02 drafted; the other lessons follow.
+> Status: **in development** — Lessons 01–03 drafted; the other lessons follow.
 
 ## About this course
 Students learn to analyse code with different techniques, including large language models (LLMs), and to measure how far each verdict can be trusted.

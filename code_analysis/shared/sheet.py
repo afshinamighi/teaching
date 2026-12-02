@@ -33,9 +33,13 @@ def add_rows(journal: Path, analyst: str, week: int, method: str, snippets: list
     return len(new), len(wanted) - len(new)
 
 
-def ensure_example(journal: Path, row: dict) -> bool:
-    """Add the example analyst's row for this lesson if it is not there yet."""
-    row = {**row, "analyst": EXAMPLE_ANALYST}
+def ensure_example(journal: Path, row: dict, as_analyst: str = EXAMPLE_ANALYST) -> bool:
+    """Add the example row for this lesson (snippet S00) if it is not there yet.
+
+    Human example rows belong to X000. Tool example rows keep the tool's name as analyst
+    (as all tool rows do); they are recognised as examples by snippet S00.
+    """
+    row = {**row, "analyst": as_analyst}
     existing = load(journal, include_examples=True) if journal.exists() and journal.stat().st_size else []
     if any(_key(r) == _key({k: str(v) for k, v in row.items()}) for r in existing):
         return False

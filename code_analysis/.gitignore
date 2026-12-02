@@ -18,3 +18,9 @@ venv/
 
 # Each student's own work (copy of labkit/, see setup/README.md) — never committed
 my-labkit/
+
+# Tool caches (Lesson 03)
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

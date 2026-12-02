@@ -17,7 +17,7 @@ Your research diary for the whole course. You add to it every week; nothing is d
 | `snippet_id` | Which code | `S01` … `S24` (`S00` = example) |
 | `week` | Lesson number | `1`, `2`, … |
 | `source` | Who gave the verdict | `human`, `tool`, `llm` |
-| `analyst` | Your analyst code, a tool name or a model name | e.g. `A091` |
+| `analyst` | Your analyst code, a tool name or a model name | e.g. `A091`; for tool rows the tool (`ruff`, `bandit`, …) — the translation is yours |
 | `method` | How the verdict was produced | `Q0` = the question "Is this code OK?" (more methods come later) |
 | `context` | The situation that was given | `none`, or a story id such as `S20-A` |
 | `verdict` | The answer | `OK`, `NOT_OK`, `UNSURE` |
