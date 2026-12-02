@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 COLUMNS = [
-    "snippet_id",  # S01 ... S24 (corpus) or H01 ... (held-out, Lesson 08)
+    "snippet_id",  # S01 ... S24 (corpus), H01 ... (held-out, Lesson 08); S00 = example
     "week",        # lesson number: 1, 2, ...
     "source",      # human | tool | llm
     "analyst",     # your analyst code (humans), tool name or model tag
@@ -27,9 +27,16 @@ SOURCES = {"human", "tool", "llm"}
 VERDICTS = {"OK", "NOT_OK", "UNSURE"}
 CORPUS_IDS = [f"S{i:02d}" for i in range(1, 25)]
 
-# Analyst code: first letter of your first name + last two digits of your
-# student number (e.g. A67). On a clash in class: add the third-last digit (A567).
-ANALYST_CODE = re.compile(r"[A-Z][0-9]{2,3}")
+# Analyst code: first letter of your first name (capital) + last three digits of
+# your student number, e.g. A091. X000 is reserved for the course's example analyst.
+ANALYST_CODE = re.compile(r"[A-Z][0-9]{3}")
+EXAMPLE_ANALYST = "X000"
+EXAMPLE_SNIPPET = "S00"
+
+
+def is_example(row: dict) -> bool:
+    """Rows of the example analyst X000 (on snippet S00) are explanations, not data."""
+    return row.get("analyst") == EXAMPLE_ANALYST or row.get("snippet_id") == EXAMPLE_SNIPPET
 
 
 def labkit_dir(course_root: Path) -> Path:
@@ -42,8 +49,11 @@ def journal_file(course_root: Path) -> Path:
     return labkit_dir(course_root) / "journal" / "verdicts.csv"
 
 
-def load(paths) -> list[dict]:
-    """Read one or more verdict CSV files into a list of row dicts."""
+def load(paths, include_examples: bool = False) -> list[dict]:
+    """Read one or more verdict CSV files into a list of row dicts.
+
+    The example rows of X000 / S00 are skipped unless include_examples=True.
+    """
     if isinstance(paths, (str, Path)):
         paths = [paths]
     rows = []
@@ -53,7 +63,8 @@ def load(paths) -> list[dict]:
                 row = {k.strip(): (v or "").strip() for k, v in row.items() if k}
                 row["_file"] = str(path)
                 row["_line"] = i
-                rows.append(row)
+                if include_examples or not is_example(row):
+                    rows.append(row)
     return rows
 
 
@@ -75,8 +86,8 @@ def validate(rows: list[dict], require_complete: bool = True) -> list[str]:
             problems.append(f"{where}: verdict must be one of {sorted(VERDICTS)}")
         if r["source"] == "human":
             if not ANALYST_CODE.fullmatch(r["analyst"]):
-                problems.append(f"{where}: analyst code '{r['analyst']}' must look like A67 "
-                                "(first letter of first name + last two digits of student number)")
+                problems.append(f"{where}: analyst code '{r['analyst']}' must look like A091 "
+                                "(first letter of first name + last three digits of student number)")
             if require_complete and r["confidence"] not in {"1", "2", "3", "4", "5"}:
                 problems.append(f"{where}: confidence must be 1-5")
             if require_complete and not r["reason"]:

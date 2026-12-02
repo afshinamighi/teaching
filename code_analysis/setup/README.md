@@ -6,7 +6,7 @@
 | Lesson | Setup | Status |
 |---|---|---|
 | 01 | [Course folder, git, Python, lab kit](#lesson-01-setup) | ready |
-| 02 | Analysis tools | follows |
+| 02 | [Analysis tools](#lesson-02-setup) | follows |
 | 03 | Local LLM runtime + model | follows |
 | 04 – 08 | Small additions per lesson | follows |
 
@@ -123,17 +123,17 @@ Copy-Item -Recurse labkit my-labkit
 
 You don't use your name in this course. You use an **analyst code**:
 
-> **First letter of your first name (capital) + last two digits of your student number**
-> Example: *Afshin*, student number 1234**67** → **`A67`**
+> **First letter of your first name (capital) + last three digits of your student number**
+> Example: *Afshin*, student number 1234**091** → **`A091`**
 
-- Write it down. You use the same code in every lesson.
-- If someone in your class has the same code, the person who notices it second adds the **third-last digit** of their student number (`A567`). Your teacher checks this in Lesson 01.
+- Write it down. You use the same code in every lesson, for every file you hand in.
+- `X000` is reserved for the course's example analyst — never use it.
 
 ### Step 8 — Run the setup check
 
 From the course folder (`course-repo/code_analysis`), with the environment active:
 ```bash
-python setup/check_setup.py --lesson 1 --analyst A67
+python setup/check_setup.py --lesson 1 --analyst A091
 ```
 (use your own code). Every required line must show **`[OK  ]`**:
 ```
@@ -146,7 +146,7 @@ python setup/check_setup.py --lesson 1 --analyst A67
 [OK  ] journal file my-labkit/journal/verdicts.csv has the right columns
 [OK  ] folder my-labkit/journal/peers exists
 [OK  ] Jupyter Notebook is installed
-[OK  ] analyst code 'A67' has the right form
+[OK  ] analyst code 'A091' has the right form
 All required checks passed. You are ready.
 ```
 A `[FAIL]` line shows what to do (`→ …`). Fix it and run the check again.
@@ -159,6 +159,12 @@ A `[FAIL]` line shows what to do (`→ …`). Fix it and run the check again.
 | Prompt doesn't show `(.venv)` | Activate again (step 4) |
 | `No such file` when running a script | You are in the wrong folder: `cd` to `courses/code-analysis/course-repo/code_analysis` |
 | Check says "not a git clone" | You downloaded a ZIP; delete that folder and do step 3 |
+
+---
+
+## Lesson 02 setup
+
+> Follows. It will be ready before Lesson 01 ends — check this page again after Lesson 01.
 
 ---
 

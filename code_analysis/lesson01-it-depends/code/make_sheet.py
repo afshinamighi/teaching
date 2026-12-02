@@ -1,8 +1,8 @@
 """Create your week-1 rows in the verdict journal, ready to fill in.
 
 Usage (from the course folder):
-    python lesson01-it-depends/code/make_sheet.py --analyst A67
-    python lesson01-it-depends/code/make_sheet.py --analyst A67 --stories
+    python lesson01-it-depends/code/make_sheet.py --analyst A091
+    python lesson01-it-depends/code/make_sheet.py --analyst A091 --stories
 
 The first command adds 24 empty rows (S01-S24, question Q0, no context).
 The second adds the rows for Practice 3 (each story snippet under story A and B).
@@ -16,14 +16,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "shared"))
-from verdicts import ANALYST_CODE, COLUMNS, CORPUS_IDS, journal_file, load  # noqa: E402
+from verdicts import ANALYST_CODE, COLUMNS, CORPUS_IDS, EXAMPLE_ANALYST, journal_file, load  # noqa: E402
 
 STORY_SNIPPETS = ["S04", "S15", "S20"]
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--analyst", required=True, help="your analyst code, e.g. A67")
+    p.add_argument("--analyst", required=True, help="your analyst code, e.g. A091")
     p.add_argument("--stories", action="store_true", help="add the Practice 3 rows")
     p.add_argument("--journal", default=None, help="journal file (default: my-labkit/journal/verdicts.csv)")
     args = p.parse_args()
@@ -31,7 +31,9 @@ def main() -> None:
     analyst = args.analyst.strip().upper()
     if not ANALYST_CODE.fullmatch(analyst):
         sys.exit(f"'{args.analyst}' is not a valid analyst code. Use the first letter of your "
-                 "first name + the last two digits of your student number, e.g. A67.")
+                 "first name + the last three digits of your student number, e.g. A091.")
+    if analyst == EXAMPLE_ANALYST:
+        sys.exit(f"{EXAMPLE_ANALYST} is reserved for the course's example analyst. Use your own code.")
 
     journal = Path(args.journal) if args.journal else journal_file(ROOT)
     if not journal.parent.exists():

@@ -55,7 +55,7 @@ After this lesson you can:
 | P2 | 45 | Compare verdicts in your group |
 | T3 – T4 | 30 | Why do analysts disagree? Measuring agreement |
 | P3 | 30 | Same code, two stories |
-| Exercises | 45 | E1.1 – E1.4 (finish at home if needed) |
+| Exercises | 45 | E1.1 – E1.4 and hand in (finish at home if needed) |
 | **Total** | **255** | |
 
 ET = estimated time. Each practice below also shows its range (shortest – longest).
@@ -189,86 +189,43 @@ Back to the `average` example from T1:
 ### T4 · Measuring agreement
 
 #### Pairwise agreement
-To talk about disagreement with numbers, we use **pairwise agreement**:
+**The idea.** For one snippet we ask: *if we pick any two people from the group, how often did they give the same verdict?*
 
-1. For one snippet, list every **pair** of analysts.
-2. Count the pairs that gave the **same** verdict.
-3. Agreement = agreeing pairs ÷ all pairs.
+**Step by step — an example group of four.** A091, B123, K054 and M207 judged snippet `S04` in P1:
 
-**Example** — three analysts judge one snippet: `OK`, `OK`, `NOT_OK`
+| Analyst | A091 | B123 | K054 | M207 |
+|---|---|---|---|---|
+| Verdict | OK | OK | NOT_OK | OK |
 
-| Pair | Same? |
-|---|---|
-| 1–2 (OK, OK) | ✅ |
-| 1–3 (OK, NOT_OK) | ❌ |
-| 2–3 (OK, NOT_OK) | ❌ |
+**Step 1 — List all pairs.** Pair every person once with every other person:
 
-→ agreement = 1 / 3 ≈ **33 %**. Overall agreement = the mean over all snippets.
+A091–B123 · A091–K054 · A091–M207 · B123–K054 · B123–M207 · K054–M207 → **6 pairs**
 
-#### Agreement by chance: Fleiss' kappa *(optional)*
+Shortcut: with *n* people there are *n × (n − 1) ÷ 2* pairs. Here: 4 × 3 ÷ 2 = 6.
 
-**The problem with plain agreement.** Two people can agree *without thinking at all*.
-Imagine three analysts who don't read the code and simply answer `OK` almost every time. They will "agree" very often — not because they judged well, but because they all say the same thing anyway. Plain agreement cannot tell this apart from real, careful agreement.
+**Step 2 — Mark each pair:** same verdict ✅ or different ❌.
 
-**What Fleiss' kappa is.** *Fleiss' kappa* (κ, the Greek letter "kappa") is a number that answers:
-
-> *How much better do these analysts agree than they would **by pure chance**?*
-
-It was proposed by the statistician Joseph Fleiss in 1971 and works for any number of analysts.
-
-**How it works — three steps**
-
-| Step | Name | What it is |
+| Pair | Verdicts | Same? |
 |---|---|---|
-| 1 | **Observed agreement** (P̄) | The mean pairwise agreement — exactly what you computed above |
-| 2 | **Chance agreement** (Pₑ) | How often two analysts would agree if each just picked verdicts at random, *in the same proportions as the group really used them* |
-| 3 | **Kappa** | κ = (P̄ − Pₑ) ÷ (1 − Pₑ) |
+| A091–B123 | OK – OK | ✅ |
+| A091–K054 | OK – NOT_OK | ❌ |
+| A091–M207 | OK – OK | ✅ |
+| B123–K054 | OK – NOT_OK | ❌ |
+| B123–M207 | OK – OK | ✅ |
+| K054–M207 | NOT_OK – OK | ❌ |
 
-- Step 2 in practice: take the share of each verdict over **all** answers, square each share, and add them up.
-  If 90 % of all answers are `OK` and 10 % `NOT_OK`: Pₑ = 0.9² + 0.1² = 0.82 → two random answers match 82 % of the time.
-- Step 3 in words: **of the room above chance (1 − Pₑ), how much did the group actually use (P̄ − Pₑ)?**
+**Step 3 — Divide:** agreeing pairs ÷ all pairs = 3 ÷ 6 = **50 %**.
 
-**Reading κ**
+**Step 4 — Repeat for every snippet.** The **overall agreement** of the group is the average over all snippets.
 
-| κ | Meaning |
-|---|---|
-| 1 | Perfect agreement |
-| around 0 | No better than chance |
-| below 0 | Worse than chance — the group systematically splits |
+**Where you see this.** The notebook does these steps for all 24 snippets in section *3 · Agreement*:
+- column `agreement` = step 3 for each snippet;
+- columns `OK`, `NOT_OK`, `UNSURE` = how many people chose each verdict;
+- the line *Overall pairwise agreement* = step 4.
 
-A widely used rough guide (Landis & Koch, 1977): 0.01–0.20 *slight* · 0.21–0.40 *fair* · 0.41–0.60 *moderate* · 0.61–0.80 *substantial* · 0.81–1.00 *almost perfect*. These are conventions, not laws.
+**Reading it.** 100 % = everyone gave the same verdict. The lower the number, the more the group is split on that snippet.
 
-**Worked example — same plain agreement, very different κ**
-
-Three analysts, four snippets.
-
-*Group 1 — almost always says OK*
-
-| Snippet | Verdicts | Pairwise agreement |
-|---|---|---|
-| a | OK, OK, OK | 100 % |
-| b | OK, OK, OK | 100 % |
-| c | OK, OK, NOT_OK | 33 % |
-| d | OK, OK, OK | 100 % |
-
-- Observed P̄ = (1 + 1 + 0.333 + 1) / 4 ≈ **0.833**
-- Shares: `OK` 11 of 12, `NOT_OK` 1 of 12 → Pₑ = (11/12)² + (1/12)² ≈ **0.847**
-- κ = (0.833 − 0.847) / (1 − 0.847) ≈ **−0.09** → *no better than chance*, despite 83 % agreement.
-
-*Group 2 — uses both verdicts*
-
-| Snippet | Verdicts | Pairwise agreement |
-|---|---|---|
-| a | OK, OK, OK | 100 % |
-| b | NOT_OK, NOT_OK, NOT_OK | 100 % |
-| c | OK, OK, NOT_OK | 33 % |
-| d | NOT_OK, NOT_OK, NOT_OK | 100 % |
-
-- Observed P̄ ≈ **0.833** (the same!)
-- Shares: `OK` 5 of 12, `NOT_OK` 7 of 12 → Pₑ = (5/12)² + (7/12)² ≈ **0.514**
-- κ = (0.833 − 0.514) / (1 − 0.514) ≈ **0.66** → *substantial* agreement.
-
-**Take-away.** Plain agreement says "83 %" for both groups. Kappa shows that Group 1's agreement is what you would expect even without looking at the code. The notebook (section 6) prints P̄, Pₑ and κ for your group.
+> 📎 **Optional — agreement by chance.** Two people can also agree by accident. How to correct for that (Fleiss' kappa) is explained in [opt_lesson.md → O1](opt_lesson.md#o1--agreement-by-chance-fleiss-kappa).
 
 **Time to Practice (Perform P3)** — then go on to the [Exercises](#exercises).
 
@@ -279,22 +236,30 @@ Three analysts, four snippets.
 ### P0 · Setup check and your journal
 **ET: 15 – 30 min**
 
-*Goal and process.* Before we start, every laptop must work. Everyone runs the setup check, and your teacher checks that it says *"All required checks passed"*. If something fails, fix it now with your neighbour or the teacher; the rest of the lesson depends on it. Then you create your empty journal rows for this week.
+*Goal and process.* Before we start, every laptop must work. Everyone runs the setup check, and your teacher checks that it says *"All required checks passed"*. If something fails, fix it now with your neighbour or the teacher; the rest of the lesson depends on it. Then you create your journal rows for this week and see which parts you fill in yourself.
 
 1. Open a terminal, go to your course workspace and activate the environment:
    - macOS / Linux: `cd ~/courses/code-analysis && source .venv/bin/activate && cd course-repo/code_analysis`
    - Windows (PowerShell): `cd $HOME\courses\code-analysis; .venv\Scripts\Activate.ps1; cd course-repo\code_analysis`
-2. Run the setup check with **your analyst code** (first letter of your first name + last two digits of your student number, e.g. `A67`):
+2. Run the setup check with **your analyst code** — first letter of your first name (capital) + last three digits of your student number, e.g. `A091`:
    ```bash
-   python setup/check_setup.py --lesson 1 --analyst A67
+   python setup/check_setup.py --lesson 1 --analyst A091
    ```
    Show the result to your teacher.
-3. Say your analyst code out loud or write it on the class list. If two people have the same code, the second adds the third-last digit of their student number (`A567`).
+3. Write your analyst code on the class list.
 4. Create your week-1 rows:
    ```bash
-   python lesson01-it-depends/code/make_sheet.py --analyst A67
+   python lesson01-it-depends/code/make_sheet.py --analyst A091
    ```
-5. Open `my-labkit/journal/verdicts.csv` in your spreadsheet program. You should see 24 rows with empty `verdict`, `confidence` and `reason`.
+5. Open `my-labkit/journal/verdicts.csv` in your spreadsheet program and look at the rows:
+
+   | Columns | In Lesson 01 |
+   |---|---|
+   | `snippet_id`, `week`, `source`, `analyst`, `method`, `context` | **prefilled** by the script — don't change them |
+   | `run_id` | stays **empty** (used from Lesson 04) |
+   | `verdict`, `confidence`, `reason` | **you fill these in** (P1) |
+
+6. The first row belongs to **X000**, the course's example analyst, on the example snippet [`S00`](../corpus/examples/S00.py). It shows what a complete row looks like. Leave it in your file; the scripts skip it. All columns are explained in [`labkit/journal/README.md`](../labkit/journal/README.md).
 
 ### P1 · First impressions: judge the corpus alone
 **ET: 30 – 45 min**
@@ -330,7 +295,7 @@ Three analysts, four snippets.
 *Goal and process.* Now you find out **where** your group disagrees and **why**. You put everyone's verdicts together, let the notebook show the snippets with the lowest agreement, and talk about them. The aim is not to find out who is right, but to discover what each of you took for granted. Every such assumption goes into your journal.
 
 1. Form groups of 3–4.
-2. Each member shares their `my-labkit/journal/verdicts.csv`. Save the others' files in **your** `my-labkit/journal/peers/`, named by analyst code: `peers/B12.csv`, `peers/K05.csv`, …
+2. Each member shares their `my-labkit/journal/verdicts.csv`. Save the others' files in **your** `my-labkit/journal/peers/`, named by analyst code: `peers/B123.csv`, `peers/K054.csv`, …
 3. Open the notebook:
    ```bash
    jupyter notebook lesson01-it-depends/lab.ipynb
@@ -349,7 +314,7 @@ Three analysts, four snippets.
 
 1. Add the story rows to your journal:
    ```bash
-   python lesson01-it-depends/code/make_sheet.py --analyst A67 --stories
+   python lesson01-it-depends/code/make_sheet.py --analyst A091 --stories
    ```
 2. Read [`cases/stories.md`](cases/stories.md).
 3. Judge `S04`, `S15` and `S20` twice: once with story **A**, once with story **B**. Fill in the rows with context `S04-A`, `S04-B`, … (same question Q0, same rules as P1).
@@ -360,33 +325,83 @@ Three analysts, four snippets.
 
 ## Exercises
 
-### E1.1 · Hidden assumptions *(T3, P2)*
-- Make sure `assumptions.md` has **at least 6 entries** from at least 3 different snippets.
-- Then sort your assumptions into **groups of your own choosing**. Give each group a name.
-- Write down: how many groups did you need? Is there an assumption that fits nowhere?
+**Where you write your answers**
+
+| Exercise | Write in |
+|---|---|
+| E1.1 | `my-labkit/journal/assumptions.md`, section *My groups* |
+| E1.2, E1.3 | `my-labkit/answers/answers_week01.md` |
+| E1.4 | `my-labkit/journal/reflections.md`, section *Week 01* |
+
+Create your answers file first:
+```bash
+python shared/week.py answers --week 1
+```
+
+### E1.1 · Group the assumptions *(T3, P2)*
+1. Make sure the table *My assumptions* in `assumptions.md` has **at least 6 entries** from at least 3 different snippets.
+2. Sort them into **groups**: put assumptions together when they are about the same kind of thing. You choose the groups and their names.
+
+   **Example from outside programming.** Friends disagree whether a restaurant is "good". Their assumptions:
+   1. the food tastes good · 2. a main course costs less than €15 · 3. it is quiet enough to talk · 4. the portions are large · 5. it is close to the station
+
+   One way to group them:
+
+   | Group name | Assumptions (#) | Why they belong together |
+   |---|---|---|
+   | About the food | 1, 4 | what you get on your plate |
+   | About the money | 2 | what you pay |
+   | About the evening out | 3, 5 | the circumstances around the meal |
+
+   Your groups for code will be different. Choose names that say what the assumptions in a group have in common.
+3. Fill in the table *My groups* in `assumptions.md`.
+4. Below it, after **Fits nowhere:**, list any assumption that fits in no group, and say why.
 
 ### E1.2 · Agreement *(T4, P2)*
-1. Do the worksheet [`exercises/E1-2_agreement_by_hand.md`](exercises/E1-2_agreement_by_hand.md) by hand.
+In `answers_week01.md`:
+1. Do the worksheet [`exercises/E1-2_agreement_by_hand.md`](exercises/E1-2_agreement_by_hand.md) by hand and write your answers.
 2. From the notebook, note for **your group**: overall agreement, the 3 lowest snippets, the 3 highest.
 3. Look at the 3 highest: did you agree for the **same reason**, or by accident?
-4. *(Optional)* Report Fleiss' kappa. Is it much lower than the plain agreement? Why could that be?
+4. *(Optional)* After reading [opt_lesson.md → O1](opt_lesson.md#o1--agreement-by-chance-fleiss-kappa), report your group's Fleiss' kappa.
 
 ### E1.3 · Flips *(T3, P3)*
+In `answers_week01.md`:
 - For each of `S04`, `S15`, `S20`: did your verdict change between story A and B?
-- What exactly in the story made the difference? Underline it.
+- What exactly in the story made the difference? Quote it.
 - Which of your P1 verdicts was secretly based on story A or B — without the story being given?
 
 ### E1.4 · Reflection
-In `my-labkit/journal/reflections.md`, under *Week 01*, answer briefly:
+In `reflections.md`, under *Week 01*, answer briefly:
 1. What surprised you most today?
 2. Pick one snippet you were sure about. After the group discussion, are you still sure? Why?
 3. **What would you need to know to be certain about a verdict?** List as many things as you can.
 
-### Hand in / check before next lesson
-- [ ] `my-labkit/journal/verdicts.csv`: 24 rows with context `none` + 6 story rows, validator says OK
-- [ ] `assumptions.md`: ≥ 6 entries + your grouping (E1.1)
-- [ ] `reflections.md`: Week 01 filled in (E1.4)
-- [ ] Group agreement numbers noted (E1.2)
+### Hand in
+Every week you hand in **one folder**, named:
+
+> **`submission_<analyst code>_<week, two digits>`** — e.g. **`submission_A091_01`** = analyst A091, week 01.
+
+| The folder contains | From |
+|---|---|
+| `verdicts.csv` | `my-labkit/journal/` |
+| `assumptions.md` | `my-labkit/journal/` |
+| `reflections.md` | `my-labkit/journal/` |
+| `answers_week01.md` | `my-labkit/answers/` |
+
+1. Check before you build it:
+   - [ ] `verdicts.csv`: 24 rows with context `none` + 6 story rows, all filled in
+   - [ ] `assumptions.md`: ≥ 6 assumptions + *My groups* filled in (E1.1)
+   - [ ] `answers_week01.md`: E1.2 and E1.3 answered
+   - [ ] `reflections.md`: *Week 01* filled in (E1.4)
+2. Build the folder and a `.zip` of it (the script also checks your `verdicts.csv`):
+   ```bash
+   python shared/week.py submit --week 1 --analyst A091
+   ```
+   Result: `my-labkit/submissions/submission_A091_01/` and `submission_A091_01.zip`.
+3. Hand in the **`.zip`** the way your teacher tells you.
+
+### Before the next lesson
+- [ ] **Prepare for Lesson 02:** do the [Lesson 02 setup](../setup/README.md#lesson-02-setup) and run its check. It is checked for everyone at the start of Lesson 02.
 
 ---
 
@@ -394,7 +409,7 @@ In `my-labkit/journal/reflections.md`, under *Week 01*, answer briefly:
 - **Code analysis** answers a question about code; the answer is a **verdict**: `OK`, `NOT_OK` or `UNSURE`.
 - Compared with the truth, a verdict is a **true positive** (correct alarm), **false positive** (false alarm), **false negative** (missed problem) or **true negative** (correctly quiet). Which error hurts more depends on the situation.
 - Analysts disagree mostly because of **hidden assumptions**: about *what* is checked and about *where and how* the code runs.
-- **Agreement** can be measured: pairwise agreement, and — optionally — Fleiss' kappa, which shows how much of it is better than chance.
+- **Agreement** can be measured with pairwise agreement: how often two people from the group gave the same verdict.
 - Your journal is now started. Every next lesson adds to it.
 
 **Looking ahead.** Next week you run tools on the same snippets and see what *they* assume. Keep `assumptions.md` — it comes back several times.
@@ -408,5 +423,5 @@ Extra reading — optional, but recommended.
 - **OWASP — Threat Modeling Cheat Sheet.** Short practical guide built around four questions: *What are we working on? What can go wrong? What are we going to do about it? Did we do a good enough job?* Good background for "it depends on the situation". <https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html>
 - **MITRE — CWE Top 25 Most Dangerous Software Weaknesses.** A list of the kinds of problems analysts look for in practice. <https://cwe.mitre.org/top25/>
 - **Møller, A. & Schwartzbach, M. I. — *Static Program Analysis*** (free online book, Aarhus University). Read only the introduction for now; we use more of it in Lesson 07. <https://cs.au.dk/~amoeller/spa/>
-- **Landis, J. R. & Koch, G. G. (1977). The measurement of observer agreement for categorical data.** *Biometrics*, 33(1), 159–174 — source of the rough guide for reading κ *(optional)*.
-- **Fleiss, J. L. (1971). Measuring nominal scale agreement among many raters.** *Psychological Bulletin*, 76(5), 378–382. https://doi.org/10.1037/h0031619 — the origin of Fleiss' kappa *(optional, for the curious)*.
+
+**Optional reading** for this lesson is listed in [opt_lesson.md](opt_lesson.md).

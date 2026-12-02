@@ -2,7 +2,7 @@
 
 Usage (from the course folder):
     python lesson01-it-depends/code/validate_verdicts.py
-    python lesson01-it-depends/code/validate_verdicts.py my-labkit/journal/peers/B12.csv
+    python lesson01-it-depends/code/validate_verdicts.py my-labkit/journal/peers/B123.csv
 """
 import sys
 from pathlib import Path

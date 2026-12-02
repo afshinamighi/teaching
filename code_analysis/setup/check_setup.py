@@ -1,7 +1,7 @@
 """Check that your laptop is ready for a lesson.
 
 Usage (from the course folder, with your virtual environment active):
-    python setup/check_setup.py --lesson 1 --analyst A67
+    python setup/check_setup.py --lesson 1 --analyst A091
 
 Every line must show OK before the lesson starts. WARN lines are advice.
 """
@@ -40,7 +40,7 @@ def lesson01(analyst) -> None:
     check(len(snippets) == 24, f"corpus snippets found: {len(snippets)} of 24",
           "Run `git pull` in the course folder.")
     try:
-        from verdicts import ANALYST_CODE, COLUMNS, labkit_dir
+        from verdicts import ANALYST_CODE, COLUMNS, EXAMPLE_ANALYST, labkit_dir
     except ImportError:
         check(False, "shared helpers found", "Run this script from the course folder.")
         return
@@ -57,10 +57,11 @@ def lesson01(analyst) -> None:
     check(importlib.util.find_spec("notebook") is not None, "Jupyter Notebook is installed",
           "Run: python -m pip install -r setup/requirements.txt")
     if analyst is None:
-        check(False, "analyst code given", "Run again with --analyst <your code>, e.g. --analyst A67.")
+        check(False, "analyst code given", "Run again with --analyst <your code>, e.g. --analyst A091.")
     else:
-        check(bool(ANALYST_CODE.fullmatch(analyst)), f"analyst code '{analyst}' has the right form",
-              "First letter of your first name (capital) + last two digits of your student number, e.g. A67.")
+        check(bool(ANALYST_CODE.fullmatch(analyst)) and analyst != EXAMPLE_ANALYST,
+              f"analyst code '{analyst}' has the right form",
+              "First letter of your first name (capital) + last three digits of your student number, e.g. A091.")
 
 
 LESSONS = {1: lesson01}
@@ -69,7 +70,7 @@ LESSONS = {1: lesson01}
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--lesson", type=int, required=True, choices=sorted(LESSONS))
-    p.add_argument("--analyst", help="your analyst code, e.g. A67")
+    p.add_argument("--analyst", help="your analyst code, e.g. A091")
     args = p.parse_args()
     LESSONS[args.lesson](args.analyst)
 
