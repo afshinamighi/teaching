@@ -16,5 +16,5 @@ venv/
 .idea/
 .vscode/
 
-# Student run outputs (kept local in each student's copy of labkit)
-labkit/runs/*.jsonl
+# Each student's own work (copy of labkit/, see setup/README.md) — never committed
+my-labkit/

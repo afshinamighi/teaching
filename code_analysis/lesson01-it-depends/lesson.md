@@ -5,9 +5,10 @@
 
 | | |
 |---|---|
-| **Suggested time** | 90 min session + 2 h lab |
-| **You need** | Laptop with Python 3.10+, this repository, a spreadsheet program (Excel, LibreOffice, Numbers) |
-| **You produce** | Week-1 rows in `labkit/journal/verdicts.csv`, first entries in `assumptions.md` and `reflections.md` |
+| **Estimated time** | 255 min (≈ 4 h 15 min) — see [Lesson flow](#lesson-flow); exercises can be finished at home |
+| **Before the lesson** | ⚠️ [Lesson 01 setup](../setup/README.md#lesson-01-setup) finished — checked for everyone in P0 |
+| **You need** | Your laptop with the setup done, a spreadsheet program (Excel, LibreOffice Calc, Numbers) |
+| **You produce** | Week-1 rows in `my-labkit/journal/verdicts.csv`, first entries in `assumptions.md` and `reflections.md` |
 | **Notebook** | [`lab.ipynb`](lab.ipynb) |
 
 ---
@@ -45,21 +46,31 @@ After this lesson you can:
 4. explain, with examples from your own data, **why** analysts judge the same code differently.
 
 ### Lesson flow
-| Step | Time | What |
+| Step | ET (min) | What |
 |---|---|---|
-| Introduction | 15 min | This page, set up the lab kit (Practice 0) |
-| Practice 1 | 40 min | Judge all 24 snippets on your own |
-| Theory 1–2 | 25 min | What is code analysis? Verdicts and errors |
-| Practice 2 | 45 min | Compare verdicts in your group |
-| Theory 3–4 | 25 min | Why do analysts disagree? Measuring agreement |
-| Practice 3 | 30 min | Same code, two stories |
-| Exercises | 40 min | E1.1 – E1.4 |
+| Introduction | 15 | This page: why, route, how the course works |
+| P0 | 15 | Setup check for everyone, create your journal rows |
+| P1 | 45 | Judge all 24 snippets on your own — first impressions |
+| T1 – T2 | 30 | What is code analysis? Verdicts and errors |
+| P2 | 45 | Compare verdicts in your group |
+| T3 – T4 | 30 | Why do analysts disagree? Measuring agreement |
+| P3 | 30 | Same code, two stories |
+| Exercises | 45 | E1.1 – E1.4 (finish at home if needed) |
+| **Total** | **255** | |
 
-> ⚠️ **Do Practice 1 before reading Theory 3.** Theory 3 is about what you will discover in Practice 1–2.
+ET = estimated time. Each practice below also shows its range (shortest – longest).
+
+> ⚠️ **Do P1 before reading T1–T4.** The theory explains what you will discover in the practice.
 
 ---
 
 ## Theory
+
+> ### ✅ Before T1: setup check for everyone
+> Every student must have **passed the Lesson 01 setup check** (`python setup/check_setup.py --lesson 1 --analyst <your code>` → *"All required checks passed"*).
+> We validate this together in **P0**. The lesson continues only when **all** laptops are ready.
+
+**Time to Practice (Perform P0 and P1)** — then come back here for T1.
 
 ### T1 · What is code analysis?
 - **Code analysis** = answering a question about a program, by looking at it, running it, or reasoning about it.
@@ -88,7 +99,7 @@ def average(values):
 - *Is it OK?* Most people say "yes" at first.
 - Then someone asks: *what if `values` is empty?* → `ZeroDivisionError`.
 - And someone else asks: *can it ever be empty where this is used?*
-- Keep this example in mind — it returns in Theory 3.
+- Keep this example in mind — it returns in T3.
 
 ### T2 · Verdicts can be wrong in two directions
 For a moment, imagine we **know the truth**: for every snippet we know whether it *really* has a problem.
@@ -151,8 +162,10 @@ This table is called a **confusion matrix**. You will fill one with your own dat
 
 - ❓ *Notice the word "really" at the top.* Who decides what is "really" a problem? Keep that question open — we come back to it in Lesson 06.
 
-### T3 · Why do analysts disagree? *(read after Practice 2)*
-In Practice 1–2 you probably found snippets where your group split. Typical causes:
+**Time to Practice (Perform P2)** — then come back here for T3.
+
+### T3 · Why do analysts disagree?
+In P1 and P2 you probably found snippets where your group split. Typical causes:
 
 - **Different questions.** You were all asked "Is this code OK?" — but OK *for what*?
   One person checked for crashes, another for security, a third for style.
@@ -257,79 +270,120 @@ Three analysts, four snippets.
 
 **Take-away.** Plain agreement says "83 %" for both groups. Kappa shows that Group 1's agreement is what you would expect even without looking at the code. The notebook (section 6) prints P̄, Pₑ and κ for your group.
 
+**Time to Practice (Perform P3)** — then go on to the [Exercises](#exercises).
+
 ---
 
 ## Practice
 
-### P0 · Set up your lab kit (Introduction)
-1. Pick a **pseudonym**, e.g. `A07`. Use it all course. Don't use your name.
-2. From the repository root, create your week-1 rows:
+### P0 · Setup check and your journal
+**ET: 15 – 30 min**
+
+*Goal and process.* Before we start, every laptop must work. Everyone runs the setup check, and your teacher checks that it says *"All required checks passed"*. If something fails, fix it now with your neighbour or the teacher; the rest of the lesson depends on it. Then you create your empty journal rows for this week.
+
+1. Open a terminal, go to your course workspace and activate the environment:
+   - macOS / Linux: `cd ~/courses/code-analysis && source .venv/bin/activate && cd course-repo/code_analysis`
+   - Windows (PowerShell): `cd $HOME\courses\code-analysis; .venv\Scripts\Activate.ps1; cd course-repo\code_analysis`
+2. Run the setup check with **your analyst code** (first letter of your first name + last two digits of your student number, e.g. `A67`):
    ```bash
-   python lesson01-it-depends/code/make_sheet.py --analyst A07
+   python setup/check_setup.py --lesson 1 --analyst A67
    ```
-3. Open `labkit/journal/verdicts.csv` in a spreadsheet program. You'll see 24 rows with empty `verdict`, `confidence`, `reason`.
+   Show the result to your teacher.
+3. Say your analyst code out loud or write it on the class list. If two people have the same code, the second adds the third-last digit of their student number (`A567`).
+4. Create your week-1 rows:
+   ```bash
+   python lesson01-it-depends/code/make_sheet.py --analyst A67
+   ```
+5. Open `my-labkit/journal/verdicts.csv` in your spreadsheet program. You should see 24 rows with empty `verdict`, `confidence` and `reason`.
 
-### P1 · Judge the corpus — alone
-- Open the snippets in [`corpus/snippets/`](../corpus/snippets/) (`S01.py` … `S24.py`).
-- For each snippet answer **only one question**:
+### P1 · First impressions: judge the corpus alone
+**ET: 30 – 45 min**
 
-  > **Q0: Is this code OK?**
+*Goal and process.* We want your **first impression** of each snippet — not a complete review. This is the starting point of the course dataset: in later lessons you will look again, much more carefully, with tools, an LLM and better questions. So read each snippet once, decide, write one sentence and move on. You work alone and in silence, so that your verdicts are really your own.
 
-- Fill in `verdict` (`OK` / `NOT_OK` / `UNSURE`), `confidence` (1–5) and a one-sentence `reason`.
-- Rules:
-  - Work **alone**, don't discuss yet, don't search the web, don't use an AI assistant.
-  - About **1.5 minutes per snippet**. Your first judgment is the data we want.
-  - Don't change verdicts afterwards — disagreement is data, not a mistake.
-- Save as CSV and check:
-  ```bash
-  python lesson01-it-depends/code/validate_verdicts.py
-  ```
+> ⏱️ **This is not a bug hunt.**
+> - Spend about **1.5 minutes per snippet**. Don't try to find every possible problem.
+> - Missing something is fine and **expected**. A quick, honest first impression is exactly the data we need.
+> - Can't decide quickly? Choose `UNSURE` and write why.
+> - If you spend much longer, we cannot finish the lesson.
 
-### P2 · Compare in your group (3–4 people)
-1. Each member copies their `verdicts.csv` into the others' `labkit/journal/peers/` as `<pseudonym>.csv` (e.g. `peers/A03.csv`).
-2. Open [`lab.ipynb`](lab.ipynb) and run the sections **Load** and **Agreement**.
-3. Look at the **5 snippets with the lowest agreement**. For each:
+1. Open the snippets in [`corpus/snippets/`](../corpus/snippets/) (`S01.py` … `S24.py`) in your editor.
+2. For each snippet, answer **only this question**:
+
+   > **Q0: Is this code OK?**
+
+3. Fill in, in your spreadsheet:
+   - `verdict`: `OK`, `NOT_OK` or `UNSURE`
+   - `confidence`: 1 (guess) … 5 (certain)
+   - `reason`: one short sentence
+4. Rules: work **alone**, don't discuss, don't run the code, don't search the web, don't use an AI assistant.
+5. Don't change verdicts afterwards. Disagreement later on is data, not a mistake.
+6. Save as **CSV (comma-separated, UTF-8)** and check your file:
+   ```bash
+   python lesson01-it-depends/code/validate_verdicts.py
+   ```
+   Fix what it reports until it says `OK`.
+
+### P2 · Compare in your group
+**ET: 45 – 60 min**
+
+*Goal and process.* Now you find out **where** your group disagrees and **why**. You put everyone's verdicts together, let the notebook show the snippets with the lowest agreement, and talk about them. The aim is not to find out who is right, but to discover what each of you took for granted. Every such assumption goes into your journal.
+
+1. Form groups of 3–4.
+2. Each member shares their `my-labkit/journal/verdicts.csv`. Save the others' files in **your** `my-labkit/journal/peers/`, named by analyst code: `peers/B12.csv`, `peers/K05.csv`, …
+3. Open the notebook:
+   ```bash
+   jupyter notebook lesson01-it-depends/lab.ipynb
+   ```
+   Run sections **1 · Setup**, **2 · Load** and **3 · Agreement**.
+4. Look at the **5 snippets with the lowest agreement**. For each one:
    - Everyone reads their `reason` aloud.
    - Ask each other: *"What did you take for granted?"*
-   - Write every assumption you find into `labkit/journal/assumptions.md`.
-4. Then read **Theory 3–4**.
+   - Write every assumption into `my-labkit/journal/assumptions.md` (one row each).
+5. Run section **4 · Who is strict?** and compare: does someone say `NOT_OK` much more often than others?
 
 ### P3 · Same code, two stories
-1. Add the story rows:
+**ET: 15 – 30 min**
+
+*Goal and process.* You judge three snippets again, but now you get a short **story** about the situation the code runs in — two different stories per snippet. You then compare your verdicts with and without a story. This shows how much a verdict depends on information that is *not* in the code.
+
+1. Add the story rows to your journal:
    ```bash
-   python lesson01-it-depends/code/make_sheet.py --analyst A07 --stories
+   python lesson01-it-depends/code/make_sheet.py --analyst A67 --stories
    ```
-2. Read [`cases/stories.md`](cases/stories.md). Judge `S04`, `S15` and `S20` again — once with story **A**, once with story **B** (context `S04-A`, `S04-B`, …).
-3. Run the notebook section **Stories**: which verdicts flipped between A and B? Compare with your Practice 1 verdict (`context = none`).
+2. Read [`cases/stories.md`](cases/stories.md).
+3. Judge `S04`, `S15` and `S20` twice: once with story **A**, once with story **B**. Fill in the rows with context `S04-A`, `S04-B`, … (same question Q0, same rules as P1).
+4. Save, validate, and share your file again with your group (update the copies in `peers/`).
+5. Run notebook section **5 · Stories**: which verdicts flipped between A and B? How do they compare with your P1 verdict (`none`)?
 
 ---
 
 ## Exercises
 
-### E1.1 · Hidden assumptions *(Theory 3, Practice 2)*
+### E1.1 · Hidden assumptions *(T3, P2)*
 - Make sure `assumptions.md` has **at least 6 entries** from at least 3 different snippets.
 - Then sort your assumptions into **groups of your own choosing**. Give each group a name.
 - Write down: how many groups did you need? Is there an assumption that fits nowhere?
 
-### E1.2 · Agreement *(Theory 4, Practice 2)*
+### E1.2 · Agreement *(T4, P2)*
 1. Do the worksheet [`exercises/E1-2_agreement_by_hand.md`](exercises/E1-2_agreement_by_hand.md) by hand.
 2. From the notebook, note for **your group**: overall agreement, the 3 lowest snippets, the 3 highest.
 3. Look at the 3 highest: did you agree for the **same reason**, or by accident?
 4. *(Optional)* Report Fleiss' kappa. Is it much lower than the plain agreement? Why could that be?
 
-### E1.3 · Flips *(Theory 3, Practice 3)*
+### E1.3 · Flips *(T3, P3)*
 - For each of `S04`, `S15`, `S20`: did your verdict change between story A and B?
 - What exactly in the story made the difference? Underline it.
-- Which of your Practice 1 verdicts was secretly based on story A or B — without the story being given?
+- Which of your P1 verdicts was secretly based on story A or B — without the story being given?
 
 ### E1.4 · Reflection
-In `labkit/journal/reflections.md`, under *Week 01*, answer briefly:
+In `my-labkit/journal/reflections.md`, under *Week 01*, answer briefly:
 1. What surprised you most today?
 2. Pick one snippet you were sure about. After the group discussion, are you still sure? Why?
 3. **What would you need to know to be certain about a verdict?** List as many things as you can.
 
 ### Hand in / check before next lesson
-- [ ] `verdicts.csv`: 24 rows with context `none` + 6 story rows, validator says OK
+- [ ] `my-labkit/journal/verdicts.csv`: 24 rows with context `none` + 6 story rows, validator says OK
 - [ ] `assumptions.md`: ≥ 6 entries + your grouping (E1.1)
 - [ ] `reflections.md`: Week 01 filled in (E1.4)
 - [ ] Group agreement numbers noted (E1.2)

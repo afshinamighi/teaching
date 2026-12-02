@@ -1,0 +1,4 @@
+# Python packages for the course. Re-run after every `git pull`:
+#     python -m pip install -r setup/requirements.txt
+# Lesson 01
+notebook

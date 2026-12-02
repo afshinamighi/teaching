@@ -1,19 +1,19 @@
 """Check a verdict journal for missing or invalid values.
 
-Usage (from the repository root):
+Usage (from the course folder):
     python lesson01-it-depends/code/validate_verdicts.py
-    python lesson01-it-depends/code/validate_verdicts.py labkit/journal/peers/A03.csv
+    python lesson01-it-depends/code/validate_verdicts.py my-labkit/journal/peers/B12.csv
 """
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "shared"))
-from verdicts import load, validate  # noqa: E402
+from verdicts import journal_file, load, validate  # noqa: E402
 
 
 def main() -> None:
-    paths = sys.argv[1:] or [ROOT / "labkit" / "journal" / "verdicts.csv"]
+    paths = sys.argv[1:] or [journal_file(ROOT)]
     rows = load(paths)
     problems = validate(rows)
     if problems:

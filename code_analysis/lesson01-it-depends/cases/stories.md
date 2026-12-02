@@ -1,4 +1,4 @@
-# Same code, two stories (Practice 3)
+# Same code, two stories (P3)
 
 Judge each snippet **twice**: once with story A, once with story B.
 Ask yourself the same question as before: *Is this code OK?*

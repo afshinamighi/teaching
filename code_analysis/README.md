@@ -29,10 +29,11 @@ Part 2 (later): analysing privacy and data-leak risks in code.
 | Path | Purpose |
 |---|---|
 | `setup/` | Install guide, requirements, environment check |
-| `labkit/` | Your working copy: journal, LLM runs, prompts |
+| `labkit/` | Template for your own lab kit (`my-labkit/`, created in the setup) |
 | `corpus/` | The fixed set of code snippets used all course |
 | `shared/` | Helpers that grow per lesson |
 | `lessonNN-*/` | One folder per lesson: `README.md`, `lesson.md`, `lab.ipynb`, `code/`, `cases/`, `exercises/` |
 
 ## Getting started
-Start with [Lesson 01](lesson01-it-depends/). The full setup guide follows in `setup/`.
+1. **Before each lesson:** do that lesson's setup in [`setup/`](setup/README.md) — it is checked at the start of the lesson.
+2. Then open the lesson folder, starting with [Lesson 01](lesson01-it-depends/).
